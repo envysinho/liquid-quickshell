@@ -9,6 +9,9 @@ Item {
     id: root
     default property alias content: body.data
     property real radius: Theme.glassRadius
+    property real bevel: Theme.glassBevel
+    property real refraction: Theme.glassRefraction
+    property bool shadow: true
     readonly property int shadowMargin: 72
 
     property Item backdrop: null
@@ -54,6 +57,7 @@ Item {
 
     MultiEffect {
         anchors.fill: shadowSource
+        visible: root.shadow
         source: shadowSource
         maskEnabled: true
         maskSource: cutout
@@ -94,8 +98,8 @@ Item {
             root.screenRect.width, root.screenRect.height)
         property size screenSize: root.screenSize
         property real radius: root.radius
-        property real bevel: Theme.glassBevel
-        property real refraction: Theme.glassRefraction
+        property real bevel: root.bevel
+        property real refraction: root.refraction
         property real aberration: Theme.glassAberration
         property color tint: Theme.glassTint
 

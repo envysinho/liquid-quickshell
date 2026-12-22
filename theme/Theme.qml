@@ -5,12 +5,20 @@ import Quickshell
 
 // Colores y medidas compartidos (tomados del tema oscuro de mclub).
 Singleton {
-    readonly property color barColor: "#1c1c1e" // gris; negro puro: "#000000"
-    readonly property int barHeight: 20
+    readonly property color barColor: "#1c1c1e" // gris para ventanas aún sin imagen
+    readonly property int barHeight: 34
+    readonly property int barReserved: 24        // lo que ceden las ventanas (menos = suben)
+    readonly property int barPadding: 18         // margen a los lados de la barra
 
     readonly property color textColor: "#ffffff"
     readonly property string fontFamily: "Geist"
-    readonly property int clockSize: 12
+    readonly property int barTextSize: 13
+
+    // Buscador de la barra (Super + Espacio)
+    readonly property int searchWidth: 380
+    readonly property int searchClosedWidth: 80  // desde aquí se extiende
+    readonly property int searchHeight: 22
+    readonly property int searchTextSize: 12
 
     // Vidrio oscuro de mclub (.glass-menu)
     readonly property color glassBase: "transparent"   // fondo extra si cuesta leer, p. ej. "#991c1c1e"
